@@ -128,6 +128,16 @@ table.num tbody tr:hover td { background-color:#15305a; }
 .p-expand { position:absolute; right:12px; top:8px; background:transparent; border:1px solid var(--gold); color:var(--gold); border-radius:4px; width:26px; height:26px; cursor:pointer; }
 .p-expand:hover { background:var(--gold); color:var(--ink); }
 table.num tbody tr { cursor:pointer; }
+table.num tr.dx-parent td.rowh::before { content:'▸'; display:inline-block; width:14px; color:var(--gold); transition:transform .15s; }
+table.num tr.dx-parent.dx-open td.rowh::before { transform:rotate(90deg); }
+table.num tr.dx-parent td.rowh::after { content:'  show detail'; font-size:0.62rem; color:var(--muted); font-style:italic; }
+table.num tr.dx-parent.dx-open td.rowh::after { content:'  hide detail'; }
+table.num tr.dx-sub { display:none; }
+table.num tr.dx-sub.dx-open { display:table-row; }
+table.num tr.dx-sub td { font-size:0.68rem; color:#b8c7da; background-color:rgba(201,168,76,0.03); }
+table.num tr.dx-sub td.rowh { padding-left:30px; background:#0f2544; color:#b8c7da; }
+table.num tr.dx-sub.dx-last td { border-bottom:1px solid rgba(201,168,76,0.35); }
+table.num tr.dx-sub.dx-unrec td { font-style:italic; color:var(--muted); }
 table.num tbody tr.sel td { background-color:#1f4170 !important; color:#fff !important; }
 table.num tbody tr.sel td.rowh { box-shadow: inset 3px 0 0 var(--blue); }
 .t-hint { font-size:0.58rem; color:var(--muted); padding:6px 20px 0; letter-spacing:0.06em; }
@@ -311,6 +321,12 @@ const EXPENSES = {
   "Corp Tax & Misc.":   [14602,17963,17213,8522,7333,10334,11312,23042,10295,11443,9811,10894,15410,12504,12261,10242,8050,16206,16089,16602,18065,26097,19156,23644,28399,20319,24623,24437,24027,24004,29322,27275,26900,24720,31577,30321]
 };
 
+// R&M category detail (from Repairs & Utilities Matrix, audited statements 1990–2025)
+const RM_DETAIL = {"Pool & Supplies":[10267,15168,13934,3765,7516,7016,11802,6780,7221,4328,10687,1502,8153,9401,8132,8715,6435,19245,28529,33726,32762,33193,30650,29360,33417,30699,30099,34983,33768,35923,1222,55872,39654,49524,56840,49165],"Landscaping":[21749,21524,20374,4782,28421,14981,18344,18539,19328,16489,20827,19237,6768,14256,43063,34464,28933,29930,30437,17151,37204,16302,3336,9384,38007,56065,54632,36647,36722,21600,33316,27159,36504,38814,68142,62335],"Janitorial Supplies":[18764,17370,23947,15916,17693,9307,7851,6886,7791,9632,6359,21022,31750,19247,29572,35899,20187,17303,26918,29638,35084,29159,28795,39128,33700,22455,18247,19746,27202,33528,29807,25665,15934,19113,21563,22763],"Misc. Repairs & Contracting":[20668,29632,51289,41906,55345,48369,36345,34260,22114,38762,63021,174420,45496,53949,58980,32283,44004,38666,30326,55354,21481,16406,4069,3263,18690,22395,37367,42369,25776,21941,33391,27064,14568,32307,16315,9835],"Plumbing & Heating/Boiler":[11312,2057,3515,13826,928,3659,5130,6751,6277,14411,27364,16036,9381,18330,16256,8997,10487,3608,17528,18984,13976,21803,0,4520,31577,24308,10654,11312,4749,4600,4753,13134,11849,18375,56666,54916],"Water Damage & Mold":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48300,85787,-13010,0,0,0,0,0,13009,2850,0,0],"Elevator":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9827,9871,8869,17856,16305,20155,13446,17102,9664,9664,9664,9628,9145,10125,20317,17487,13404,13254],"Painting & Plastering":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36000,54045,0,0,0,0,0,0,0,0,22294,37815,17850,5600,6750],"Doors, Locks & Windows":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3820,3019,12090,3255,14329,13048,6488,0,0,0,0,0,0,12423,10990,15303,10906,14837],"Laundry Room":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5798,4609,5977,3477,2302,0,1485,0,0,6279,7787,5529,0,7025,6208,7447,20031,8132],"Exterminating":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2949,2883,1235,5236,0,2926,3170,2929,2417,2940,2655,6397,3087,3087,3093,3592,3002,5713],"Electric Repairs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2013,5029,4348,5542,0,0,0,0,0,5889,0,0,0,0,0,0,0],"Apartment Repairs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8450,0,0,0,0,0,0,0,0,0,0,0,0],"Storm Damage & Cleanup":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,856,0,0,0,0,0,0,0,0,0,22367,0,2200,0,0],"Fencing":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2200,0,1000,0,0,0,0,0,0,0,0,15754,6500,0,4029],"Exterior":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1500,0,1500],"Fire & Water Damages":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,228074,6520],"Roadway Repairs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20000,4000,0,0,0,0],"Miscellaneous A":[0,0,0,13582,0,0,0,0,0,0,0,0,5604,26202,0,0,0,0,0,1714,854,298,1279,910,339,1640,550,0,0,0,0,0,0,0,0,0],"Miscellaneous B":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2139,0,0,1157,0,0,0,0,0,0,0,0,0,0,0],"Insurance Refunds":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-25986,-7917,-4726,0]};
+const UT_DETAIL = {"Fuel Oil":[58581,42490,48032,42259,46581,43457,60137,50178,35895,38440,97679,73822,72694,109272,106897,157170,147144,189501,234216,132461,183679,196876,237832,218702,282575,149523,118789,145558,163392,183863,117071,178490,292115,243083,267710,245961],"Electric & Gas":[45981,45643,42713,50116,44424,45494,46362,42075,45344,51137,50524,56474,49645,58998,64154,74830,64351,71362,68239,58662,67891,51174,53638,53044,54842,50136,56403,54268,52569,48015,46191,53823,52882,47643,60882,58300]};
+// Expense lines that expand to show their category detail (g = group number used in CSS classes)
+const DETAIL_GROUPS = [ { label: 'Utilities', data: UT_DETAIL }, { label: 'Repairs & Maint.', data: RM_DETAIL } ];
+const DETAIL_OPEN = {};
 const MORTGAGE_PRINCIPAL = [0,0,0,0,0,0,0,0,55958,65133,70241,75566,81296,87458,94089,101223,108896,117152,126026,135596,145869,156927,168738,33488,41572,44034,46362,48819,51404,54125,56991,60008,63185,66530,70052,73761];
 const CAPEX_DATA = [242235,55804,8192,125517,27396,0,3483,18599,270838,85057,102732,38733,235389,236205,233070,248459,32932,12950,46518,145558,164631,333895,154039,152683,162335,172979,351898,74118,2346,42920,94620,64083,185837,327568,41304,157995];
 const LIQUIDITY_DATA = [383527,300047,180787,177502,209161,288525,307762,337957,566633,631864,656294,672010,721199,523256,370624,313914,271218,513300,699797,1079012,1259326,1145026,1151142,1577648,1449243,1564904,1568670,1782849,1976473,2230011,2418793,2509975,2455848,2316313,1976793,2135505];
@@ -848,8 +864,8 @@ function buildTable(tIdx, title, sub, rows, opts) {
   if (opts.total) h += '<th class="tot">' + (opts.totalLabel || 'Total ' + STATE.from + '–' + STATE.to) + '</th>';
   h += '</tr></thead><tbody>';
   rows.forEach((r, rIdx) => {
-    h += '<tr class="' + (r.cls || '') + '" onclick="selectRow(' + tIdx + ',' + rIdx + ')"><td class="rowh">' + r.label + '</td>';
-    r.vals.forEach(v => h += '<td>' + money(v, r.signed) + '</td>');
+    h += '<tr class="' + (r.cls || '') + '" onclick="' + (r.toggle !== undefined ? 'toggleDetail(' + r.toggle + ');' : '') + 'selectRow(' + tIdx + ',' + rIdx + ')"><td class="rowh">' + r.label + '</td>';
+    r.vals.forEach(v => h += '<td>' + (r.dash && v === 0 ? '—' : money(v, r.signed)) + '</td>');
     if (opts.total) {
       const t = r.noTotal ? null : (r.totalVal !== undefined ? r.totalVal : r.vals.reduce((s, v) => s + (v || 0), 0));
       h += '<td class="tot">' + (t === null ? '—' : money(t, r.signed)) + '</td>';
@@ -858,6 +874,10 @@ function buildTable(tIdx, title, sub, rows, opts) {
   });
   h += '</tbody></table></div>' + panelHTML(tIdx) + '</div>' + (opts.foot ? '<div class="t-foot">' + opts.foot + '</div>' : '') + '</div>';
   return h;
+}
+function toggleDetail(g) {
+  DETAIL_OPEN[g] = !DETAIL_OPEN[g];
+  document.querySelectorAll('table.num[data-t="1"] tr.dx-g' + g).forEach(tr => tr.classList.toggle('dx-open', !!DETAIL_OPEN[g]));
 }
 function cpiRow(label, baseVals) {
   const base = baseVals[0], c0 = CPI_U_DATA[idx(years[0])];
@@ -879,6 +899,19 @@ function renderTables() {
   const expRows = Object.keys(EXPENSES).map(k => ({ label: k, vals: years.map(y => sc(EXPENSES[k][idx(y)])) }));
   expRows.push({ label: STATE.principal ? 'Mortgage Principal' : '<em>Mortgage Principal (excluded)</em>', cls: STATE.principal ? '' : 'note', vals: years.map(y => sc(MORTGAGE_PRINCIPAL[idx(y)])) });
   const expTot = years.map((y, j) => expRows.reduce((s, r, k) => (k === expRows.length - 1 && !STATE.principal) ? s : s + r.vals[j], 0));
+  // Category detail under Utilities and Repairs & Maint. (collapsible; not added to the total — the parent line already carries it)
+  DETAIL_GROUPS.forEach((grp, g) => {
+    const pos = expRows.findIndex(r => r.label === grp.label);
+    if (pos < 0) return;
+    const open = DETAIL_OPEN[g] ? ' dx-open' : '';
+    expRows[pos].cls = 'dx-parent dx-g' + g + open; expRows[pos].toggle = g;
+    const subs = Object.keys(grp.data).map(k => ({ label: k, cls: 'dx-sub dx-g' + g + open, dash: true, vals: years.map(y => sc(grp.data[k][idx(y)])) }))
+      .filter(r => r.vals.some(v => v !== 0));
+    const unrec = years.map(y => { const i = idx(y); return sc(EXPENSES[grp.label][i] - Object.values(grp.data).reduce((s, a) => s + a[i], 0)); });
+    if (unrec.some(v => v !== 0)) subs.push({ label: 'Difference from audited total', cls: 'dx-sub dx-unrec dx-g' + g + open, dash: true, vals: unrec });
+    if (subs.length) subs[subs.length - 1].cls += ' dx-last';
+    expRows.splice(pos + 1, 0, ...subs);
+  });
   expRows.push({ label: 'Total Expenses', cls: 'sum', vals: expTot });
   if (STATE.cpi) expRows.push(cpiRow('CPI-U baseline (if expenses tracked inflation)', expTot));
   out.push(buildTable(1, '2 · Expenses', who + ' · Mortgage principal ' + (STATE.principal ? 'included' : 'excluded') + ' in total', expRows, { total: true }));
@@ -1073,7 +1106,7 @@ function renderPie(t, ysel) {
   ysel.innerHTML = years.slice().reverse().map(y => '<option value="' + y + '"' + (y === PIE_YEAR[t] ? ' selected' : '') + '>' + y + '</option>').join('');
   const j = years.indexOf(PIE_YEAR[t]);
   // the category rows that make up a total (excluded rows, totals and CPI rows left out)
-  const cats = tt => TABLE_ROWS[tt].filter(r => !/sum|cpi|note/.test(r.cls || '')).map(r => ({ label: plainLabel(r.label), v: r.vals[j] })).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
+  const cats = tt => TABLE_ROWS[tt].filter(r => !/sum|cpi|note|dx-sub/.test(r.cls || '')).map(r => ({ label: plainLabel(r.label), v: r.vals[j] })).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
   let parts, others = [], colors = PIE_COLORS, heading = (t === 0 ? 'Income' : 'Expenses') + ' by category';
   if (t === 2) {
     // Surplus year: where each income dollar went (expenses + the surplus).
