@@ -146,6 +146,25 @@ table.num tbody tr.sel td.rowh { box-shadow: inset 3px 0 0 var(--blue); }
 /* ── OTHER VIEW ── */
 .other { max-width:900px; margin:28px auto; padding:28px 32px; border:1px dashed var(--gold); border-radius:8px; text-align:center; color:var(--muted); }
 .other h2 { font-family:'Playfair Display',serif; color:var(--gold); margin-bottom:8px; }
+.other-list { max-width:1100px; margin:24px auto; padding:0 4px; display:flex; flex-direction:column; gap:14px; }
+.o-item { display:flex; gap:18px; align-items:flex-start; background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:8px; padding:20px 24px; }
+.o-item.reserved { border-style:dashed; }
+.o-num { flex:0 0 40px; height:40px; border-radius:50%; border:2px solid var(--gold); color:var(--gold); font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.o-body { flex:1; min-width:0; }
+.o-kicker { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--gold); margin-bottom:6px; }
+.o-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+.o-text { font-size:0.74rem; color:rgba(247,243,236,0.65); line-height:1.7; margin-bottom:18px; }
+.o-empty { font-size:0.7rem; color:var(--muted); font-style:italic; padding-top:10px; }
+.rpt-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.rpt { background:rgba(255,255,255,0.04); border:1px solid rgba(201,168,76,0.3); border-radius:6px; padding:16px 18px; display:flex; flex-direction:column; }
+.rpt-yrs { font-size:0.58rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:6px; }
+.rpt-name { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+.rpt-desc { font-size:0.68rem; color:rgba(247,243,236,0.65); line-height:1.6; margin-bottom:14px; flex:1; }
+.ref-link { display:inline-flex; align-items:center; gap:6px; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); text-decoration:none; border:1px solid rgba(201,168,76,0.35); padding:6px 12px; border-radius:4px; transition:all 0.15s; width:fit-content; }
+.ref-link:hover { background:rgba(201,168,76,0.1); border-color:var(--gold); }
+.ref-link::after { content:'↗'; font-size:0.7rem; opacity:0.7; }
+@media (max-width: 900px) { .rpt-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 520px) { .rpt-grid { grid-template-columns:1fr; } .o-item { padding:16px; gap:12px; } .o-num { flex-basis:32px; height:32px; font-size:0.95rem; } }
 
 .footer { text-align: center; padding: 24px 32px; font-size: 0.6rem; color: rgba(201,168,76,0.5); border-top: 1px solid var(--line); letter-spacing: 0.1em; }
 
@@ -218,7 +237,7 @@ table.num tbody tr.sel td.rowh { box-shadow: inset 3px 0 0 var(--blue); }
   <div class="views">
     <button class="view-btn active" id="vb-graphic" onclick="showView('graphic')">Graphic<small>Six interactive charts · Click to expand</small></button>
     <button class="view-btn" id="vb-numeric" onclick="showView('numeric')">Numeric<small>Four tables</small></button>
-    <button class="view-btn" id="vb-other" onclick="showView('other')">Other<small>Reserved</small></button>
+    <button class="view-btn" id="vb-other" onclick="showView('other')">Other<small>Reports &amp; more</small></button>
   </div>
 </div>
 
@@ -273,9 +292,23 @@ table.num tbody tr.sel td.rowh { box-shadow: inset 3px 0 0 var(--blue); }
 
 <!-- ════════ OTHER ════════ -->
 <section class="view" id="view-other">
-  <div class="other">
-    <h2>Other</h2>
-    <p>This space is reserved for the next view.</p>
+  <div class="other-list">
+  <div class="o-item reserved"><div class="o-num">1</div><div class="o-body"><div class="o-kicker">Section 1</div><div class="o-empty">Reserved for a future addition.</div></div></div>
+  <div class="o-item reserved"><div class="o-num">2</div><div class="o-body"><div class="o-kicker">Section 2</div><div class="o-empty">Reserved for a future addition.</div></div></div>
+  <div class="o-item reserved"><div class="o-num">3</div><div class="o-body"><div class="o-kicker">Section 3</div><div class="o-empty">Reserved for a future addition.</div></div></div>
+  <div class="o-item reserved"><div class="o-num">4</div><div class="o-body"><div class="o-kicker">Section 4</div><div class="o-empty">Reserved for a future addition.</div></div></div>
+  <div class="o-item reserved"><div class="o-num">5</div><div class="o-body"><div class="o-kicker">Section 5</div><div class="o-empty">Reserved for a future addition.</div></div></div>
+  <div class="o-item"><div class="o-num">6</div><div class="o-body">
+      <div class="o-kicker">Primary Source Documents</div>
+      <div class="o-title">The audited annual financial statements this analysis is drawn from.</div>
+      <div class="o-text">Every figure in this analysis is drawn directly from Riveredge's certified audited annual financial statements. All 35 reports are available here for independent verification.</div>
+      <div class="rpt-grid">
+        <div class="rpt"><div class="rpt-yrs">1990 – 1999</div><div class="rpt-name">Ten Years</div><div class="rpt-desc">Audited annual reports for fiscal years 1990 through 1999. Single combined PDF — 55 pages — in chronological order.</div><a href="https://petermerson.github.io/charts/Financials-1990-1999.pdf" target="_blank" rel="noopener" class="ref-link">Open 1990–1999 →</a></div>
+        <div class="rpt"><div class="rpt-yrs">2000 – 2009</div><div class="rpt-name">Ten Years</div><div class="rpt-desc">Audited annual reports for fiscal years 2000 through 2009. Single combined PDF in chronological order.</div><a href="https://petermerson.github.io/charts/Financials-2000-2009.pdf" target="_blank" rel="noopener" class="ref-link">Open 2000–2009 →</a></div>
+        <div class="rpt"><div class="rpt-yrs">2010 – 2019</div><div class="rpt-name">Ten Years</div><div class="rpt-desc">Audited annual reports for fiscal years 2010 through 2019. Single combined PDF in chronological order.</div><a href="https://petermerson.github.io/charts/Financials-2010-2019.pdf" target="_blank" rel="noopener" class="ref-link">Open 2010–2019 →</a></div>
+        <div class="rpt"><div class="rpt-yrs">2020 – 2025</div><div class="rpt-name">Six Years</div><div class="rpt-desc">Audited annual reports for fiscal years 2020 through 2025. Single combined PDF in chronological order.</div><a href="https://petermerson.github.io/charts/Financials-2020-2024.pdf" target="_blank" rel="noopener" class="ref-link">Open 2020–2024 →</a></div>
+      </div>
+  </div></div>
   </div>
 </section>
 
