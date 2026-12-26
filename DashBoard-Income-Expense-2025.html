@@ -374,7 +374,7 @@
     <div class="header-kpis">
       <div class="kpi">
         <div class="kpi-label">Total Income</div>
-        <div class="kpi-value gold">$1,921,665</div>
+        <div class="kpi-value gold">$1,902,355</div>
         <div class="kpi-sub">Excl. Special Assessments</div>
       </div>
       <div class="kpi">
@@ -384,8 +384,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Net Surplus</div>
-        <div class="kpi-value green">+$228,492</div>
-        <div class="kpi-sub">+11.9% of income</div>
+        <div class="kpi-value green">+$209,182</div>
+        <div class="kpi-sub">+11.0% of income</div>
       </div>
     </div>
   </div>
@@ -396,9 +396,9 @@
 
   <!-- STAT STRIP -->
   <div class="stat-strip">
-    <div class="strip-stat"><div class="strip-label">Maintenance Charges</div><div class="strip-value gold">$1,667,847</div><div class="strip-sub">86.8% of income</div></div>
-    <div class="strip-stat"><div class="strip-label">Largest Expense</div><div class="strip-value red">$396,990</div><div class="strip-sub">Real Estate Taxes (20.7%)</div></div>
-    <div class="strip-stat"><div class="strip-label">Repairs &amp; Maint.</div><div class="strip-value red">$259,749</div><div class="strip-sub">13.5% of income</div></div>
+    <div class="strip-stat"><div class="strip-label">Maintenance Charges</div><div class="strip-value gold">$1,667,847</div><div class="strip-sub">87.7% of income</div></div>
+    <div class="strip-stat"><div class="strip-label">Largest Expense</div><div class="strip-value red">$396,990</div><div class="strip-sub">Real Estate Taxes (20.9%)</div></div>
+    <div class="strip-stat"><div class="strip-label">Repairs &amp; Maint.</div><div class="strip-value red">$259,749</div><div class="strip-sub">13.7% of income</div></div>
     <div class="strip-stat info-only">
       <div class="strip-label">Mortgage Principal</div>
       <div class="strip-value gold">$73,761</div>
@@ -416,7 +416,7 @@
         <div class="card-title">2025 Income Breakdown</div>
         <div class="card-subtitle" style="display:flex;align-items:center;gap:10px;margin-top:5px;">
           <div class="formula-badge">Income Source ➗ Total Income</div>
-          <span>Total: $1,921,665</span>
+          <span>Total: $1,902,355</span>
         </div>
       </div>
       <div class="card-body">
@@ -439,7 +439,7 @@
         <div class="card-title">2025 Expense Breakdown</div>
         <div class="card-subtitle" style="display:flex;align-items:center;gap:10px;margin-top:5px;">
           <div class="formula-badge">Expense Item ➗ Total Income</div>
-          <span>Total: $1,693,173 &nbsp;·&nbsp; Surplus: +$228,492</span>
+          <span>Total: $1,693,173 &nbsp;·&nbsp; Surplus: +$209,182</span>
         </div>
       </div>
       <div class="card-body">
@@ -465,7 +465,7 @@
 <div id="tooltip"></div>
 
 <script>
-const TOTAL_INCOME = 1921665;
+const TOTAL_INCOME = 1902355;
 
 const incomeData = [
   { label: "Maintenance Charges", value: 1667847, color: "#1D6FA4" },
@@ -473,7 +473,7 @@ const incomeData = [
   { label: "Interest",            value: 57349,   color: "#43A047" },
   { label: "Storage",             value: 31771,   color: "#FF9800" },
   { label: "Laundry",             value: 36585,   color: "#8E24AA" },
-  { label: "Miscellaneous",       value: 24721,   color: "#00ACC1" },
+  { label: "Miscellaneous",       value: 5411,    color: "#00ACC1" },
   { label: "Transfer Fees",       value: 7131,    color: "#F4511E" },
 ];
 
@@ -489,7 +489,7 @@ const expenseData = [
   { label: "Water & Sewer",       value: 55523,   color: "#546E7A" },
   { label: "Corp Tax & Misc",     value: 30321,   color: "#F4511E" },
   { label: "Legal & Audit",       value: 15720,   color: "#7CB342" },
-  { label: "Net Surplus",         value: 228492,  color: "#4CAF50", surplus: true },
+  { label: "Net Surplus",         value: 209182,  color: "#4CAF50", surplus: true },
 ];
 
 function buildPie(svgId, legendId, detailId, data, totalIncome) {
