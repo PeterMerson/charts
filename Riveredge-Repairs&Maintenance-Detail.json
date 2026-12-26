@@ -51,7 +51,7 @@
  },
 {
     "Year": "2000",
-     "Expenses": { "Pool expense including supplies": 10687, "Landscaping": 20827, "Janitorial supplies": 6359, "Miscellaneous repairs and general contracting": 63021, "Plumbing, heating boiler": 27364, "Water damages and mold remediation": 0, "Elevator": 0, "Painting, plastering and apartment repairs": 0, "Doors,locks,windows and intercom": 0, "Laundry room": 0, "Exterminating": 0, "Electric repairs": 0, "Apartment repairs": 0, "Storm related damages and cleanup costs, net": 0, "Fencing": 0, "Exterior": 0,"Other Insurance refunds": 0,"Fire and water damages,net": 0,"Roadway repairs": 0,"miscellaneous-A": 0,"miscellaneous-B": 0 },
+     "Expenses": { "Pool expense including supplies": 10687, "Landscaping": 20827, "Janitorial supplies": 6359, "Miscellaneous repairs and general contracting": 63021, "Plumbing, heating boiler": 27365, "Water damages and mold remediation": 0, "Elevator": 0, "Painting, plastering and apartment repairs": 0, "Doors,locks,windows and intercom": 0, "Laundry room": 0, "Exterminating": 0, "Electric repairs": 0, "Apartment repairs": 0, "Storm related damages and cleanup costs, net": 0, "Fencing": 0, "Exterior": 0,"Other Insurance refunds": 0,"Fire and water damages,net": 0,"Roadway repairs": 0,"miscellaneous-A": 0,"miscellaneous-B": 0 },
      "Utilities": { "Fuel Oil": 97679, "Electric & Gas": 50524 },
  },
 {
@@ -61,7 +61,7 @@
  },
 {
     "Year": "2002",
-     "Expenses": { "Pool expense including supplies": 8153, "Landscaping": 6768, "Janitorial supplies": 31750, "Miscellaneous repairs and general contracting": 45496, "Plumbing, heating boiler": 9381, "Water damages and mold remediation": 0, "Elevator": 0, "Painting, plastering and apartment repairs": 0, "Doors,locks,windows and intercom": 0, "Laundry room": 0, "Exterminating": 0, "Electric repairs": 0, "Apartment repairs": 0, "Storm related damages and cleanup costs, net": 0, "Fencing": 0, "Exterior": 0,"Other Insurance refunds": 0,"Fire and water damages,net": 0,"Roadway repairs": 0,"miscellaneous-A": 5604,"miscellaneous-B": 0 },
+     "Expenses": { "Pool expense including supplies": 8153, "Landscaping": 6768, "Janitorial supplies": 31750, "Miscellaneous repairs and general contracting": 45496, "Plumbing, heating boiler": 9381, "Water damages and mold remediation": 0, "Elevator": 0, "Painting, plastering and apartment repairs": 0, "Doors,locks,windows and intercom": 0, "Laundry room": 0, "Exterminating": 0, "Electric repairs": 0, "Apartment repairs": 0, "Storm related damages and cleanup costs, net": 0, "Fencing": 0, "Exterior": 0,"Other Insurance refunds": 0,"Fire and water damages,net": 0,"Roadway repairs": 0,"miscellaneous-A": 15604,"miscellaneous-B": 0 },
      "Utilities": { "Fuel Oil": 72694, "Electric & Gas": 49645 },
  },	
 {
@@ -87,7 +87,7 @@
 {
     "Year": "2007",
      "Expenses": { "Pool expense including supplies": 19245, "Landscaping": 29930, "Janitorial supplies": 17303, "Miscellaneous repairs and general contracting": 38666, "Plumbing, heating boiler": 3608, "Water damages and mold remediation": 0, "Elevator": 0, "Painting, plastering and apartment repairs": 0, "Doors,locks,windows and intercom": 0, "Laundry room": 0, "Exterminating": 0, "Electric repairs": 0, "Apartment repairs": 0, "Storm related damages and cleanup costs, net": 0, "Fencing": 0, "Exterior": 0,"Other Insurance refunds": 0,"Fire and water damages,net": 0,"Roadway repairs": 0,"miscellaneous-A": 0,"miscellaneous-B": 0 },
-     "Utilities": { "Fuel Oil": 189501, "Electric & Gas": 71362 },
+     "Utilities": { "Fuel Oil": 189501, "Electric & Gas": 70463 },
  },
 {
     "Year": "2008",
