@@ -1054,6 +1054,7 @@ function renderPanelChart(t) {
   ysel.style.display = mode === 'pie' ? 'block' : 'none';
   if (mode === 'pie') { renderPie(t, ysel); return; }
   if (t === 0 && name === 'Maintenance Charges') { renderMaint(t); return; }
+  if (t === 1 && name === 'Mortgage Interest') { renderMortgage(t); return; }
   // chart: indexed vs CPI when CPI is on and the first year is positive; otherwise dollars
   const indexed = STATE.cpi && first > 0;
   const c0 = CPI_U_DATA[idx(years[0])];
@@ -1185,6 +1186,72 @@ function renderMaint(t) {
   ex.innerHTML = '<span style="color:#3fb950">┆</span> Dashed lines mark Board memo years (<span style="color:#c9a84c">gold</span> = Accomplishments). Click the chart at a marked year to open the memo · ⤢ shows the % badges.';
   ex.style.display = 'block';
 }
+// ═════════ MORTGAGE INTEREST CHART (from Riveredge Income & Expense Matrix) ═════════
+const REFI_MARKERS = {
+  1998: { label: '1998 Refi', sub: '11%→7.35%', color: '#c9a84c',
+    note: ['', '🏦 1998 Refinancing', '11% Interest Only → 7.35% · 15-yr', '$4,000,000 · Balance due 2013: ~$2,600,000', 'Thanks to Howard Katz, Treasurer'] },
+  2013: { label: '2013 Refi', sub: '7.35%→5.17%', color: '#3fb950',
+    note: ['', '🏦 2013 Refinancing', '7.35% → 5.17% · 30-yr fully amortizable', '$2,800,000 · Balance due 2043: $0', 'Saved $184,764/yr · $2.17/share', 'Thanks to Les Lew, Treasurer'] }
+};
+// Solid refi lines with label boxes (behind the data), big dots on the line (in front)
+const refiMarkers = { id: 'refiMarkers',
+  beforeDatasetsDraw(chart) {
+    const { ctx, scales: { y }, chartArea } = chart; if (!y || !chartArea) return;
+    const meta = chart.getDatasetMeta(0), big = MC_BIG(chart);
+    ctx.save();
+    chart.data.labels.forEach((yr, i) => {
+      const info = REFI_MARKERS[parseInt(yr)]; if (!info || !meta.data[i]) return;
+      const xPos = meta.data[i].x;
+      ctx.beginPath(); ctx.setLineDash([]); ctx.strokeStyle = info.color; ctx.lineWidth = big ? 4 : 2.5;
+      ctx.moveTo(xPos, chartArea.top); ctx.lineTo(xPos, chartArea.bottom); ctx.stroke();
+      const boxW = big ? 88 : 62, boxH = big ? 32 : 24, boxX = xPos - boxW / 2, boxY = chartArea.top + (big ? 6 : 3);
+      ctx.fillStyle = info.color; ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.fillStyle = '#0d2240'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = 'bold ' + (big ? 11 : 9) + 'px monospace'; ctx.fillText(info.label, xPos, boxY + (big ? 4 : 2));
+      ctx.font = (big ? 9 : 7.5) + 'px monospace'; ctx.fillText(info.sub, xPos, boxY + (big ? 18 : 13));
+    });
+    ctx.restore(); },
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart, meta = chart.getDatasetMeta(0), big = MC_BIG(chart);
+    ctx.save();
+    chart.data.labels.forEach((yr, i) => {
+      const info = REFI_MARKERS[parseInt(yr)], pt = meta.data[i]; if (!info || !pt) return;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, big ? 10 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = info.color; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = big ? 3 : 2; ctx.stroke();
+    });
+    ctx.restore(); } };
+function renderMortgage(t) {
+  const row = TABLE_ROWS[t][CUR_ROW[t]], vals = row.vals;
+  const base = vals.find(v => v > 0) || 1;
+  const c0 = CPI_U_DATA[idx(years[0])];
+  const ds = [{ label: 'Mortgage Interest', data: vals.map(v => +(v / base * 100).toFixed(1)),
+    borderColor: '#FF9800', backgroundColor: 'rgba(255,152,0,0.03)', fill: true, tension: 0.25,
+    borderWidth: c => MC_BIG(c.chart) ? 11 : 4,
+    pointRadius: c => MC_BIG(c.chart) ? 5 : (years.length > 15 ? 2.5 : 4), pointHoverRadius: c => MC_BIG(c.chart) ? 12 : 7,
+    pointBackgroundColor: '#fff', pointBorderColor: '#FF9800', pointBorderWidth: 2 }];
+  if (STATE.cpi) ds.push({ label: 'US CPI-U (indexed to ' + years[0] + ')', data: years.map(y => +(CPI_U_DATA[idx(y)] / c0 * 100).toFixed(1)),
+    borderColor: '#c9a84c', backgroundColor: 'transparent', borderWidth: 3.5, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0.25 });
+  const ink = '#4a6080', grid = { color: '#dde4ef' };
+  new Chart(freshCanvas('pn-canvas-' + t), { type: 'line', data: { labels: years, datasets: ds }, plugins: [maintBackground, refiMarkers],
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { font: { family: 'IBM Plex Mono', size: 9 }, color: ink, boxWidth: 20 } },
+        tooltip: { backgroundColor: '#0d2240', titleColor: '#c9a84c', bodyColor: '#f0f4fa', borderColor: '#2a4a6a', borderWidth: 1, padding: 10,
+          callbacks: { title: i => i[0].label,
+            label: i => i.datasetIndex === 0 ? ' Mortgage Interest: ' + i.parsed.y.toFixed(1) + '  (' + money(vals[i.dataIndex]) + ')' : ' CPI-U Index: ' + i.parsed.y.toFixed(1),
+            afterBody: items => { const m = REFI_MARKERS[parseInt(items[0].label)]; return m ? m.note : ''; } } } },
+      scales: { x: { grid: grid, ticks: { font: { family: 'IBM Plex Mono', size: 9 }, color: ink, maxRotation: 45, callback: (v, i) => years.length > 12 ? (years[i] % 5 === 0 ? years[i] : '') : years[i] } },
+        y: { grid: grid, beginAtZero: true, title: { display: true, text: 'Index (' + years[0] + ' = 100)', font: { family: 'IBM Plex Mono', size: 9 }, color: ink },
+          ticks: { font: { family: 'IBM Plex Mono', size: 9 }, color: ink, callback: v => v.toFixed(0) } } } } });
+  const ex = document.getElementById('pn-extra-' + t);
+  ex.innerHTML = 'Solid lines mark the mortgage refinancings: <span style="color:#c9a84c">1998</span> (11% → 7.35%) and <span style="color:#3fb950">2013</span> (7.35% → 5.17%). Hover a refi year for details.';
+  ex.style.display = 'block';
+}
+// Rows that use a Matrix-style chart (their expanded view also shows the stats strip and Save button)
+function isMatrixStyleRow(t) {
+  if ((PANEL_MODE[t] || 'trend') !== 'trend') return false;
+  const n = plainLabel(TABLE_ROWS[t][CUR_ROW[t]].label);
+  return (t === 0 && n === 'Maintenance Charges') || (t === 1 && n === 'Mortgage Interest');
+}
 // Save the expanded chart as a PDF (print window), as in the Matrix
 function printLightboxChart() {
   const cv = document.getElementById('lightbox-canvas'); if (!cv) return;
@@ -1303,7 +1370,7 @@ function renderPie(t, ysel) {
           afterLabel: i => i.label === 'All other' ? others.map(o => '   · ' + o.label + ': ' + money(o.v) + ' annually (' + (o.v / total * 100).toFixed(1) + '%) · ' + perMonth(o.v)) : '' } } } } });
 }
 function expandTrend(t) {
-  const maint = t === 0 && plainLabel(TABLE_ROWS[t][CUR_ROW[t]].label) === 'Maintenance Charges' && (PANEL_MODE[t] || 'trend') === 'trend';
+  const maint = isMatrixStyleRow(t);
   const st = document.getElementById('lightbox-stats');
   st.innerHTML = maint ? document.getElementById('pn-stats-' + t).innerHTML : ''; st.style.display = maint ? 'grid' : 'none';
   document.getElementById('lightbox-print').style.display = maint ? '' : 'none';
